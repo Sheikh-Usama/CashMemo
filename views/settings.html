@@ -1,0 +1,62 @@
+<div class="container-fluid">
+    <h2 class="mb-4">Settings - Add Customers & Items</h2>
+
+    <div class="row g-4">
+        <!-- Add Customer -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-person-plus me-2"></i>Add Customer</h5>
+                </div>
+                <div class="card-body">
+                    <div class="input-group mb-3">
+                        <input type="text" id="newCustomer" class="form-control form-control-lg" placeholder="Enter customer name (e.g., Haider Textiles)" autocomplete="off">
+                        <button class="btn btn-primary btn-lg px-4" onclick="addCustomer()">
+                            <i class="bi bi-plus-circle me-2"></i>Add
+                        </button>
+                    </div>
+                    <p class="text-muted small">Add your wholesale customers here. You can assign items and set rates in <strong>Manage Rates</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Global Item -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-box-seam me-2"></i>Add Item (Global)</h5>
+                </div>
+                <div class="card-body">
+                    <div class="input-group mb-3">
+                        <input type="text" id="newItem" class="form-control form-control-lg" placeholder="Enter item name (e.g., Bath Towel 70x140)" autocomplete="off">
+                        <button class="btn btn-success btn-lg px-4" onclick="addGlobalItem()">
+                            <i class="bi bi-plus-circle me-2"></i>Add
+                        </button>
+                    </div>
+
+                    <!-- Global Items List with Delete -->
+                    <h6 class="mt-4 mb-3">Current Global Items</h6>
+                    <div class="list-group" id="globalItemsList" style="max-height: 300px; overflow-y: auto;">
+                        <div class="text-muted p-3 text-center">No items added yet</div>
+                    </div>
+
+                    <p class="text-muted small mt-3">These items are available to all customers. Assign them and set custom rates in <strong>Manage Rates</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Alert -->
+    <div class="alert alert-info mt-5 d-flex align-items-center">
+        <i class="bi bi-info-circle-fill me-3 fs-4"></i>
+        <div>
+            <strong>Next Step:</strong> Go to <strong>Manage Rates</strong> to:
+            <ul class="mb-0 mt-2">
+                <li>Assign specific items to each customer</li>
+                <li>Set custom rates for each item per customer</li>
+                <li>Edit or remove items from customers</li>
+                <li>Delete customers if needed</li>
+            </ul>
+        </div>
+    </div>
+</div>

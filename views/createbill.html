@@ -1,0 +1,97 @@
+<!-- Create/Edit Bill Section -->
+<div id="createSection">
+    <h2 class="mb-4" id="pageTitle">Create New Bill</h2>
+
+    <!-- Form Accordion -->
+    <div class="accordion mb-4" id="formAccordion">
+        <div class="accordion-item border-0">
+            <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#formCollapse" aria-expanded="true">
+                    Add Bill Item
+                    <span class="accordion-arrow ms-auto"><i class="bi bi-chevron-down"></i></span>
+                </button>
+            </h2>
+            <div id="formCollapse" class="accordion-collapse collapse show">
+                <div class="accordion-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div id="customerName"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Date</label>
+                            <input type="date" id="billDate" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <div id="description"></div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Rate</label>
+                            <input type="number" id="rate" class="form-control">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" id="qty" class="form-control">
+                        </div>  
+                        <div class="col-md-2">
+                            <label class="form-label">Amount</label>
+                            <input type="number" id="amount" class="form-control" readonly>
+                        </div>
+                        <div class="col-md-12 text-end">
+                            <button class="btn btn-outline-secondary me-2" id="clearBillBtn" onclick="clearBill()" disabled>Clear Bill</button>
+                            <button class="btn btn-success" onclick="addRow()">Add Item</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Items Table -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Qty</th>
+                        <th>Description</th>
+                        <th>Rate</th>
+                        <th>Amount</th>
+                        <th style="width:100px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="billTable"></tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="6" class="text-end">Total</th>
+                        <th id="totalAmount">0</th>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <!-- Credit/Debit Summary Section -->
+            <div class="row mt-4 border-top pt-4">
+    <div class="col-md-4">
+        <label class="form-label fw-bold">Current Balance</label>
+        <div id="currentBalance" class="fs-5 text-muted">₹0.00</div>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label fw-bold">Payment Received</label>
+        <input type="number" id="paymentReceived" class="form-control form-control-lg" placeholder="0.00" step="0.01" value="0">
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Bank / Mode (for payment)</label>
+        <input type="text" id="paymentBank" class="form-control" placeholder="e.g., Cash, HDFC, UPI">
+    </div>
+    <div class="col-md-4 offset-md-8">
+        <label class="form-label fw-bold text-primary">Final Amount Due Today</label>
+        <div id="finalDue" class="fs-4 fw-bold text-primary">₹0.00</div>
+    </div>
+</div>
+            <div class="text-end mt-4">
+                <button class="btn btn-dark btn-lg px-5" onclick="generateInvoice()">Generate & Save PDF</button>
+            </div>
+        </div>
+    </div>
+</div>
